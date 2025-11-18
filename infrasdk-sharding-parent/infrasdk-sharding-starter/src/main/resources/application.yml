@@ -1,0 +1,17 @@
+infrasdk:
+  sharding:
+    enabled: true
+    meta-datasource:
+      jdbc-url: jdbc:mysql://127.0.0.1:3306/sharding_meta?useSSL=false&characterEncoding=utf8&serverTimezone=UTC
+      username: root
+      password: root
+    key-candidates: [ userId, uid, customerId ]
+    deny-missing-shard-key: true
+    # fallback-db: order_db_0
+    logic-tables: [ order, order_item, payment ]   # 需要拦截的逻辑表（白名单入口）
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+

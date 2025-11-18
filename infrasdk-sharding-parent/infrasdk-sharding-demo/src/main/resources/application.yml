@@ -1,0 +1,29 @@
+server:
+  port: 18081
+
+# 组件配置：只连“元数据库”，业务库由组件按规则动态创建连接池
+infrasdk:
+  sharding:
+    enabled: true
+    meta-datasource:
+      jdbc-url: jdbc:mysql://47.95.1.35:3306/sharding_meta?useSSL=false&characterEncoding=utf8&serverTimezone=UTC
+      username: root
+      password: klzzx@8Root.com_
+    key-candidates: [ userId, uid, customerId ]
+    deny-missing-shard-key: true
+    logic-tables: [ t_order ]   # 白名单（出现才拦截）
+
+spring:
+  # 注意：不配置 DataSource！让 starter 的 ShardingRoutingDataSource 接管
+  main:
+    allow-bean-definition-overriding: true
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    cache-enabled: false
+
+logging:
+  level:
+    com.infrasdk.base.sharding: DEBUG
+    com.zaxxer.hikari: INFO

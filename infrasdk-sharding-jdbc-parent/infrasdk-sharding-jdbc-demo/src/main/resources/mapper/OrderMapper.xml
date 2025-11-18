@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<!-- /** 这段 XML 的作用：用传统 XML 写法测试拦截是否解析 userId */ -->
+<mapper namespace="com.infrasdk.base.sharding.jdbc.demo.mapper.OrderMapper">
+
+    <resultMap id="OrderResult" type="com.infrasdk.base.sharding.jdbc.demo.entity.OrderDO">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <!--        <result column="amount" property="amount"/>-->
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <select id="selectByXml" resultMap="OrderResult">
+        SELECT id, user_id, status, create_time
+        FROM t_order
+        WHERE user_id = #{userId}
+        ORDER BY id DESC
+            LIMIT #{limit}
+    </select>
+
+</mapper>
