@@ -31,4 +31,17 @@ public final class HashUtil {
     public static int mix32WithSalt(long x, long salt) {
         return mix32(x ^ salt);
     }
+
+    public static void main(String[] args) {
+        long x = 10010L;
+        for (int i = 0; i < 10; i++) {
+            int v = mix32WithSalt(x, GOLDEN_SALT);
+            System.out.println("v = " + v);
+            int i1 = Math.floorMod(v, 16);
+            System.out.println("i1 = " + i1);
+            int i2 = Math.floorMod((int) (x & 0x7fffffff), 16);
+            System.out.println("i2 = " + i2);
+        }
+
+    }
 }

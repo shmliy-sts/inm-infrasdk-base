@@ -1,4 +1,4 @@
-package com.infrasdk.base.toc.starter;
+package infrasdk.base.toc.starter;
 
 import com.infrasdk.base.toc.api.TocClient;
 import com.infrasdk.base.toc.core.core.config.TocProperties;
